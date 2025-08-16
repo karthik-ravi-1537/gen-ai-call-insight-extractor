@@ -1,5 +1,5 @@
 # repositories/insight_repository.py
-
+from typing import Optional
 from uuid import UUID
 
 from models.entities.insight import Insight
@@ -47,14 +47,14 @@ def create(
     return insight
 
 
-def get_by_id(db: Session, insight_id: UUID) -> Insight:
+def get_by_id(db: Session, insight_id: UUID) -> Optional[Insight]:
     """
     Retrieve an insight by its ID.
     """
     return db.query(Insight).filter(Insight.id == insight_id).first()
 
 
-def get_by_transcript_id(db: Session, transcript_id: UUID) -> Insight:
+def get_by_transcript_id(db: Session, transcript_id: UUID) -> Optional[Insight]:
     """
     Retrieve an insight by its transcript ID.
     """

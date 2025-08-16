@@ -109,6 +109,8 @@ class OpenAIClient:
             llm_response = response.choices[0].message.content.strip()
             data = json.loads(llm_response)
 
+            print(llm_response)
+
             # Standardize the payment_status to lowercase
             if "payment_status" in data:
                 data["payment_status"] = data["payment_status"].lower()

@@ -1,5 +1,5 @@
 # repositories/call_repository.py
-
+from typing import Optional
 from uuid import UUID
 
 from models.entities.call import Call
@@ -21,5 +21,5 @@ def create(db: Session) -> Call:
     return call
 
 
-def get_by_id(db: Session, call_id: UUID) -> Call:
+def get_by_id(db: Session, call_id: UUID) -> Optional[Call]:
     return db.query(Call).filter(Call.id == call_id).first()

@@ -1,6 +1,7 @@
 # repositories/transcript_repository.py
 
 from datetime import datetime, timezone
+from typing import Optional, List
 from uuid import UUID
 
 from models.entities.transcript import Transcript
@@ -29,5 +30,5 @@ def create(db: Session, call_id: UUID, file_name: str, transcript_text: str, fil
     return transcript
 
 
-def get_by_call_id(db: Session, call_id: UUID) -> Transcript:
+def get_by_call_id(db: Session, call_id: UUID) -> [Transcript]:
     return db.query(Transcript).filter(Transcript.call_id == call_id).all()
